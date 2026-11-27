@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Système Solaire — Simulation 2D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<canvas id="space"></canvas>
+
+<header class="hud hud-top">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <h1>Système <em>Solaire</em></h1>
+  </div>
+  <div class="clock glass">
+    <span id="sim-date" class="mono">—</span>
+    <span id="sim-speed" class="mono dim">—</span>
+  </div>
+</header>
+
+<footer class="hud hud-bottom">
+  <div class="controls glass">
+    <button id="btn-play" class="btn icon" title="Lecture / Pause" aria-label="Lecture / Pause">
+      <span id="icon-play">❚❚</span>
+    </button>
+    <button id="btn-reverse" class="btn icon" title="Inverser le temps" aria-label="Inverser le temps">⇄</button>
+
+    <div class="speed">
+      <input id="speed" type="range" min="0" max="1000" value="420" aria-label="Vitesse du temps" />
+      <div class="speed-presets">
+        <button class="btn chip" data-days="1">1 j/s</button>
+        <button class="btn chip" data-days="30">1 mois/s</button>
+        <button class="btn chip" data-days="365">1 an/s</button>
+        <button class="btn chip" data-days="3650">10 ans/s</button>
+      </div>
+    </div>
+
+    <div class="toggles">
+      <label class="switch"><input type="checkbox" id="tgl-orbits" checked /><span>Orbites</span></label>
+      <label class="switch"><input type="checkbox" id="tgl-labels" checked /><span>Noms</span></label>
+      <label class="switch"><input type="checkbox" id="tgl-trails" checked /><span>Traînées</span></label>
+      <label class="switch"><input type="checkbox" id="tgl-scale" /><span>Échelle réelle</span></label>
+    </div>
+
+    <button id="btn-reset" class="btn icon" title="Vue d'ensemble" aria-label="Réinitialiser la vue">⤢</button>
+  </div>
+
+  <aside id="infocard" class="info glass hidden">
+    <button id="info-close" class="btn icon small" aria-label="Fermer">✕</button>
+    <h2 id="info-name">—</h2>
+    <p id="info-type" class="dim subtitle">—</p>
+    <div class="stats">
+      <div><span class="k">Distance au Soleil</span><span class="v mono" id="info-dist">—</span></div>
+      <div><span class="k">Vitesse orbitale</span><span class="v mono" id="info-vel">—</span></div>
+      <div><span class="k">Période</span><span class="v mono" id="info-period">—</span></div>
+      <div><span class="k">Rayon</span><span class="v mono" id="info-radius">—</span></div>
+      <div><span class="k">Excentricité</span><span class="v mono" id="info-ecc">—</span></div>
+      <div><span class="k">Gravité</span><span class="v mono" id="info-gravity">—</span></div>
+    </div>
+    <p id="info-fact" class="fact">—</p>
+  </aside>
+
+  <p class="hint dim">Molette : zoom · Glisser : déplacer · Clic sur une planète : détails</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/kepler.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
